@@ -1,0 +1,8 @@
+{
+	"name": "obsidian-smithy",
+	"description": "Scaffold and develop Obsidian plugins with Obsidian Smithy: dev vault, hot reload, esbuild, Biome, releases.",
+	"version": "0.3.0",
+	"author": { "name": "Denis Vargas" },
+	"repository": "https://github.com/DenisVargas/Obsidian-Smithy",
+	"license": "MIT"
+}

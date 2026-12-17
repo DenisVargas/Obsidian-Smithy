@@ -1,0 +1,14 @@
+{
+	"name": "obsidian-smithy",
+	"description": "Obsidian Smithy: scaffold and develop Obsidian plugins with a dev vault and hot reload.",
+	"owner": {
+		"name": "Denis Vargas"
+	},
+	"plugins": [
+		{
+			"name": "obsidian-smithy",
+			"source": "./plugins/obsidian-smithy",
+			"description": "Scaffold and develop Obsidian plugins with Obsidian Smithy: dev vault, hot reload, esbuild, Biome, releases."
+		}
+	]
+}

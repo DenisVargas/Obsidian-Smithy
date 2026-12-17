@@ -235,6 +235,12 @@ ${c.bold("Options")}
   -y, --yes            Accept defaults for every question
       --name <name>    Plugin display name
       --id <id>        Plugin id (lowercase, digits and dashes)
+      --description <text>
+                       Plugin description
+      --author <name>  Author (defaults to git user.name)
+      --author-url <url>
+                       Author website
+      --desktop-only   Mark the plugin as desktop only (uses Node/Electron APIs)
       --no-install     Skip pnpm install, vault setup and first build
       --no-git         Skip git init
   -h, --help           Show this help
@@ -248,6 +254,10 @@ async function main() {
       yes: { type: "boolean", short: "y", default: false },
       name: { type: "string" },
       id: { type: "string" },
+      description: { type: "string" },
+      author: { type: "string" },
+      "author-url": { type: "string" },
+      "desktop-only": { type: "boolean" },
       install: { type: "boolean", default: true },
       git: { type: "boolean", default: true },
       help: { type: "boolean", short: "h", default: false },
@@ -272,10 +282,10 @@ ${c.bold("\u2692  Obsidian Smithy")} ${c.dim(`v${pkg.version}`)}
   }
   const targetDir = path2.resolve(dirArg ?? id);
   await ensureEmpty(targetDir);
-  const description = auto ? "" : await ask("Description", "");
-  const author = auto ? gitUserName() : await ask("Author", gitUserName());
-  const authorUrl = auto ? "" : await ask("Author URL", "");
-  const isDesktopOnly = auto ? false : await confirm("Desktop only?", false);
+  const description = values.description ?? (auto ? "" : await ask("Description", ""));
+  const author = values.author ?? (auto ? gitUserName() : await ask("Author", gitUserName()));
+  const authorUrl = values["author-url"] ?? (auto ? "" : await ask("Author URL", ""));
+  const isDesktopOnly = values["desktop-only"] ?? (auto ? false : await confirm("Desktop only?", false));
   closePrompts();
   await scaffold({
     targetDir,

@@ -1,0 +1,9 @@
+{
+	"skills": [
+		{
+			"name": "obsidian-plugin",
+			"version": "0.3.0",
+			"files": ["SKILL.md", "references/obsidian-api.md"]
+		}
+	]
+}

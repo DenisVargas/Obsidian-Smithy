@@ -63,6 +63,39 @@ save while Hot Reload reloads the plugin. The first time, trust the vault's plug
     --no-git         Skip git init
 ```
 
+## AI agent skill (Claude Code, OpenCode)
+
+The `obsidian-plugin` skill teaches an agent to scaffold projects with Smithy (non-interactively,
+with every flag) and to work inside one: commands, dev vault, releases, and Obsidian API
+patterns and review rules. It lives in `plugins/obsidian-smithy/skills/obsidian-plugin/`.
+
+**Claude Code** (this repo is also a plugin marketplace):
+
+```bash
+claude plugin install obsidian-smithy --marketplace DenisVargas/Obsidian-Smithy
+# or inside a session: /plugin install obsidian-smithy --marketplace DenisVargas/Obsidian-Smithy
+```
+
+On claude.ai: Customize → Plugins → Add marketplace → `DenisVargas/Obsidian-Smithy`.
+
+**OpenCode** loads it as a remote skill catalog. Add to `~/.config/opencode/opencode.json`
+(or a project's `opencode.json`):
+
+```json
+{
+	"$schema": "https://opencode.ai/config.json",
+	"skills": [
+		"https://raw.githubusercontent.com/DenisVargas/Obsidian-Smithy/main/plugins/obsidian-smithy/skills/"
+	]
+}
+```
+
+**Any agent that reads `~/.claude/skills` or `~/.agents/skills`** (OpenCode does both): copy or
+symlink the `obsidian-plugin` folder there.
+
+When the skill changes, bump `version` in `plugins/obsidian-smithy/skills/index.json` (OpenCode
+caches by it) and in `plugins/obsidian-smithy/.claude-plugin/plugin.json`.
+
 ## Developing Smithy
 
 ```bash
