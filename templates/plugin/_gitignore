@@ -9,6 +9,9 @@ styles.css
 # throwaway dev vault: recreate with `pnpm vault:reset`
 dev-vault/
 
+# separate Obsidian profile used by `pnpm dev`
+.obsidian-profile/
+
 # plugin settings saved by Obsidian
 data.json
 

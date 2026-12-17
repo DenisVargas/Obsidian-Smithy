@@ -19,6 +19,8 @@ Scaffold an Obsidian plugin project with a throwaway dev vault and hot reload.
 ${c.bold("Usage")}
   pnpm dlx github:DenisVargas/Obsidian-Smithy [directory] [options]
 
+  The project folder defaults to the plugin id.
+
 ${c.bold("Options")}
   -y, --yes            Accept defaults for every question
       --name <name>    Plugin display name
@@ -50,16 +52,10 @@ async function main(): Promise<void> {
 	const auto = values.yes || !process.stdin.isTTY;
 	console.log(`\n${c.bold("⚒  Obsidian Smithy")} ${c.dim(`v${pkg.version}`)}\n`);
 
-	const dirArg =
-		positionals[0] ?? (auto ? "my-plugin" : await ask("Project directory", "my-plugin"));
-	const targetDir = path.resolve(dirArg);
-	await ensureEmpty(targetDir);
-
-	const name =
-		values.name ??
-		(auto
-			? toTitle(path.basename(targetDir))
-			: await ask("Plugin name", toTitle(path.basename(targetDir))));
+	// The project folder is named after the plugin id, unless a directory is given explicitly.
+	const dirArg = positionals[0];
+	const defaultName = dirArg ? toTitle(path.basename(dirArg)) : "My Plugin";
+	const name = values.name ?? (auto ? defaultName : await ask("Plugin name", defaultName));
 
 	let id = values.id ?? toPluginId(name);
 	if (!auto && !values.id) id = await ask("Plugin id", id, validateId);
@@ -68,6 +64,9 @@ async function main(): Promise<void> {
 	if (id.includes("obsidian")) {
 		log.warn(`Plugin ids containing "obsidian" are rejected from the community plugin list.`);
 	}
+
+	const targetDir = path.resolve(dirArg ?? id);
+	await ensureEmpty(targetDir);
 
 	const description = auto ? "" : await ask("Description", "");
 	const author = auto ? gitUserName() : await ask("Author", gitUserName());
@@ -95,14 +94,10 @@ async function main(): Promise<void> {
 ${c.green("✔")} ${c.bold(name)} is ready in ${c.cyan(rel)}
 
 ${c.bold("Next steps")}
-  cd ${rel}${values.install ? "" : "\n  pnpm install && pnpm vault:setup && pnpm build:vault"}
-  code ${id}.code-workspace
-  pnpm dev                 ${c.dim("# rebuilds into the dev vault on every save")}
+  cd ${rel}${values.install ? "" : "\n  pnpm install"}
+  pnpm dev     ${c.dim("# opens VS Code + Obsidian on the dev vault, rebuilds on every save")}
 
-  In Obsidian: ${c.bold("Open folder as vault")} → ${c.cyan(path.join(rel, "dev-vault"))}
-  and trust the vault's plugins when asked. Hot Reload does the rest.
-
-  ${c.dim("Broke the vault? pnpm vault:reset")}
+  ${c.dim("First run: trust the vault's plugins in Obsidian. Broke the vault? pnpm vault:reset")}
 `);
 }
 

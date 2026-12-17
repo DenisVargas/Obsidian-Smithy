@@ -138,7 +138,8 @@ async function writeGeneratedFiles(dir: string, a: Answers, minAppVersion: strin
 		type: "module",
 		main: "main.js",
 		scripts: {
-			dev: "node esbuild.config.mjs --watch",
+			dev: "node scripts/dev.mjs",
+			watch: "node esbuild.config.mjs --watch",
 			"build:vault": "node esbuild.config.mjs",
 			build: "tsc --noEmit && node esbuild.config.mjs --production",
 			typecheck: "tsc --noEmit",

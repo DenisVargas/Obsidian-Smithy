@@ -6,7 +6,7 @@
 		"editor.codeActionsOnSave": {
 			"source.organizeImports.biome": "explicit"
 		},
-		"search.exclude": { "dev-vault": true, "main.js": true }
+		"search.exclude": { "dev-vault": true, ".obsidian-profile": true, "main.js": true }
 	},
 	"extensions": {
 		"recommendations": [

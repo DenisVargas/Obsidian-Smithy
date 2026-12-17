@@ -4,13 +4,16 @@ One command to start an Obsidian plugin project, with a disposable dev vault
 that already has [Hot Reload](https://github.com/pjeby/hot-reload) installed and enabled.
 
 ```bash
-pnpm dlx github:DenisVargas/Obsidian-Smithy my-plugin
+pnpm dlx github:DenisVargas/Obsidian-Smithy
 ```
+
+It asks for the plugin name and creates the project in a folder named after the plugin id
+(pass a directory as first argument to choose another).
 
 Pin a version to skip pnpm's dlx cache (it can serve a stale copy for up to a day):
 
 ```bash
-pnpm dlx github:DenisVargas/Obsidian-Smithy#v0.1.0 my-plugin
+pnpm dlx github:DenisVargas/Obsidian-Smithy#v0.2.0
 ```
 
 Requires Node 20+ and pnpm. Nothing is published to npm: pnpm fetches this repo and runs
@@ -24,7 +27,7 @@ my-plugin/
 ├── dev-vault/            throwaway vault (gitignored): Hot Reload + your plugin, enabled
 ├── vault-seed/           notes copied into the vault on every setup/reset (versioned)
 ├── devlogs/              personal notes (gitignored)
-├── scripts/              setup-vault.mjs, version-bump.mjs
+├── scripts/              dev.mjs, setup-vault.mjs, version-bump.mjs
 ├── esbuild.config.mjs    dev builds go straight into the vault, release builds to the root
 ├── biome.json            lint + format
 ├── my-plugin.code-workspace
@@ -35,10 +38,12 @@ Then:
 
 ```bash
 cd my-plugin
-pnpm dev            # watch mode, Hot Reload reloads the plugin on every save
+pnpm dev
 ```
 
-Open `dev-vault/` in Obsidian with **Open folder as vault** and trust its plugins.
+`pnpm dev` opens the VS Code workspace, starts a separate Obsidian instance (own profile in
+`.obsidian-profile/`, your vault list stays untouched) on the dev vault, and rebuilds on every
+save while Hot Reload reloads the plugin. The first time, trust the vault's plugins in Obsidian.
 
 | Command                    | What it does                                                                 |
 | -------------------------- | ---------------------------------------------------------------------------- |

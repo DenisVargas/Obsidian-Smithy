@@ -1,6 +1,6 @@
 {
 	"name": "obsidian-smithy",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"description": "One-command scaffolder for Obsidian plugin projects, with a throwaway dev vault and hot reload ready to go",
 	"type": "module",
 	"bin": {
