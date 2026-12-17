@@ -1,0 +1,20 @@
+{
+	"folders": [{ "name": "{{name}}", "path": "." }],
+	"settings": {
+		"editor.defaultFormatter": "biomejs.biome",
+		"editor.formatOnSave": true,
+		"editor.codeActionsOnSave": {
+			"source.organizeImports.biome": "explicit"
+		},
+		"search.exclude": { "dev-vault": true, "main.js": true }
+	},
+	"extensions": {
+		"recommendations": [
+			"biomejs.biome",
+			"fill-labs.dependi",
+			"aaron-bond.better-comments",
+			"stackbreak.comment-divider",
+			"tusaeff.vscode-typescript-destructure-plugin"
+		]
+	}
+}

@@ -1,0 +1,6 @@
+node_modules/
+*.tgz
+.DS_Store
+
+# personal dev notes, never versioned
+devlogs/

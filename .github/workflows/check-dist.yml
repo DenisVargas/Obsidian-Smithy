@@ -1,0 +1,19 @@
+# dist/cli.js is committed so `pnpm dlx github:...` works without a build step.
+# This fails the push if someone forgot to rebuild it.
+name: Check dist is up to date
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm check
+      - run: pnpm build
+      - run: git diff --exit-code dist/ || (echo "::error::dist/ is stale, run 'pnpm build' and commit" && exit 1)

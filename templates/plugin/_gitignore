@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+
+# build output (attached to GitHub releases, never committed)
+main.js
+styles.css
+*.js.map
+
+# throwaway dev vault: recreate with `pnpm vault:reset`
+dev-vault/
+
+# plugin settings saved by Obsidian
+data.json
+
+# personal dev notes, never versioned
+devlogs/
+
+# editors / OS
+.idea/
+*.iml
+.DS_Store

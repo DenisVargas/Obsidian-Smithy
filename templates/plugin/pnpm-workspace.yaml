@@ -1,0 +1,3 @@
+# Makes this folder its own pnpm root, and lets esbuild run its install script.
+onlyBuiltDependencies:
+  - esbuild

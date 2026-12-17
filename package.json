@@ -1,0 +1,38 @@
+{
+	"name": "obsidian-smithy",
+	"version": "0.1.0",
+	"description": "One-command scaffolder for Obsidian plugin projects, with a throwaway dev vault and hot reload ready to go",
+	"type": "module",
+	"bin": {
+		"obsidian-smithy": "dist/cli.js"
+	},
+	"files": [
+		"dist",
+		"templates"
+	],
+	"engines": {
+		"node": ">=20"
+	},
+	"scripts": {
+		"build": "node build.mjs",
+		"dev": "node build.mjs --watch",
+		"typecheck": "tsc --noEmit",
+		"check": "biome check .",
+		"lint": "biome check --write ."
+	},
+	"keywords": [
+		"obsidian",
+		"plugin",
+		"scaffold",
+		"create"
+	],
+	"author": "Denis Vargas",
+	"license": "MIT",
+	"repository": "github:DenisVargas/Obsidian-Smithy",
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.11",
+		"@types/node": "^26.6.12",
+		"esbuild": "^0.28.2",
+		"typescript": "^7.1.2"
+	}
+}

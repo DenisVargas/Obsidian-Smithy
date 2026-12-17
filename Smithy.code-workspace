@@ -1,0 +1,11 @@
+{
+	"folders": [{ "path": "." }],
+	"settings": {
+		"editor.defaultFormatter": "biomejs.biome",
+		"editor.formatOnSave": true,
+		"search.exclude": { "dist": true }
+	},
+	"extensions": {
+		"recommendations": ["biomejs.biome", "fill-labs.dependi", "aaron-bond.better-comments"]
+	}
+}
